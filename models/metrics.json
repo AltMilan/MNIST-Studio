@@ -1,0 +1,1358 @@
+{
+  "generated_at": "2026-12-25 23:03:23",
+  "dataset": {
+    "name": "MNIST Handwritten Digits",
+    "train_samples": 54000,
+    "val_samples": 6000,
+    "test_samples": 10000,
+    "image_shape": [
+      28,
+      28,
+      1
+    ],
+    "classes": 10,
+    "class_distribution_train": [
+      5923,
+      6742,
+      5958,
+      6131,
+      5842,
+      5421,
+      5918,
+      6265,
+      5851,
+      5949
+    ],
+    "class_distribution_test": [
+      980,
+      1135,
+      1032,
+      1010,
+      982,
+      892,
+      958,
+      1028,
+      974,
+      1009
+    ]
+  },
+  "best_model": "ensemble",
+  "error_reduction_vs_baseline_pct": 34.5,
+  "ensemble_weights": {
+    "advanced_cnn": 0.55,
+    "baseline_cnn": 0.3,
+    "deep_mlp": 0.15
+  },
+  "models": {
+    "deep_mlp": {
+      "id": "deep_mlp",
+      "display_name": "Deep MLP",
+      "description": "Two-hidden-layer dense neural network (256\u2192128) with BatchNorm and Dropout.",
+      "file": "mlp_model.keras",
+      "supports_gradcam": false,
+      "params": 236298,
+      "size_mb": 2.75,
+      "train_seconds": 12.4,
+      "latency_ms": 3.32,
+      "architecture": [
+        {
+          "name": "image_input",
+          "type": "InputLayer",
+          "output_shape": "(None, 28, 28, 1)",
+          "params": 0
+        },
+        {
+          "name": "flatten",
+          "type": "Flatten",
+          "output_shape": "(None, 784)",
+          "params": 0
+        },
+        {
+          "name": "dense_1",
+          "type": "Dense",
+          "output_shape": "(None, 256)",
+          "params": 200704
+        },
+        {
+          "name": "bn_1",
+          "type": "BatchNormalization",
+          "output_shape": "(None, 256)",
+          "params": 1024
+        },
+        {
+          "name": "relu_1",
+          "type": "Activation",
+          "output_shape": "(None, 256)",
+          "params": 0
+        },
+        {
+          "name": "dropout_1",
+          "type": "Dropout",
+          "output_shape": "(None, 256)",
+          "params": 0
+        },
+        {
+          "name": "dense_2",
+          "type": "Dense",
+          "output_shape": "(None, 128)",
+          "params": 32768
+        },
+        {
+          "name": "bn_2",
+          "type": "BatchNormalization",
+          "output_shape": "(None, 128)",
+          "params": 512
+        },
+        {
+          "name": "relu_2",
+          "type": "Activation",
+          "output_shape": "(None, 128)",
+          "params": 0
+        },
+        {
+          "name": "dropout_2",
+          "type": "Dropout",
+          "output_shape": "(None, 128)",
+          "params": 0
+        },
+        {
+          "name": "predictions",
+          "type": "Dense",
+          "output_shape": "(None, 10)",
+          "params": 1290
+        }
+      ],
+      "accuracy": 98.17,
+      "error_rate": 1.83,
+      "errors_count": 183,
+      "test_samples": 10000,
+      "loss": 0.0604,
+      "macro_precision": 0.9817,
+      "macro_recall": 0.9815,
+      "macro_f1": 0.9816,
+      "confusion_matrix": [
+        [
+          968,
+          0,
+          0,
+          0,
+          0,
+          2,
+          6,
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          1125,
+          4,
+          0,
+          0,
+          0,
+          3,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          1019,
+          2,
+          1,
+          0,
+          0,
+          6,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          993,
+          0,
+          3,
+          0,
+          5,
+          3,
+          3
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          961,
+          0,
+          4,
+          1,
+          2,
+          10
+        ],
+        [
+          2,
+          0,
+          0,
+          11,
+          2,
+          866,
+          5,
+          1,
+          4,
+          1
+        ],
+        [
+          3,
+          2,
+          0,
+          1,
+          1,
+          3,
+          947,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          6,
+          9,
+          3,
+          0,
+          0,
+          0,
+          1003,
+          2,
+          4
+        ],
+        [
+          2,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          953,
+          4
+        ],
+        [
+          3,
+          2,
+          0,
+          6,
+          6,
+          1,
+          0,
+          2,
+          7,
+          982
+        ]
+      ],
+      "per_class": [
+        {
+          "digit": 0,
+          "precision": 0.9867,
+          "recall": 0.9878,
+          "f1": 0.9873,
+          "support": 980
+        },
+        {
+          "digit": 1,
+          "precision": 0.9903,
+          "recall": 0.9912,
+          "f1": 0.9908,
+          "support": 1135
+        },
+        {
+          "digit": 2,
+          "precision": 0.9817,
+          "recall": 0.9874,
+          "f1": 0.9845,
+          "support": 1032
+        },
+        {
+          "digit": 3,
+          "precision": 0.9745,
+          "recall": 0.9832,
+          "f1": 0.9788,
+          "support": 1010
+        },
+        {
+          "digit": 4,
+          "precision": 0.9877,
+          "recall": 0.9786,
+          "f1": 0.9831,
+          "support": 982
+        },
+        {
+          "digit": 5,
+          "precision": 0.9863,
+          "recall": 0.9709,
+          "f1": 0.9785,
+          "support": 892
+        },
+        {
+          "digit": 6,
+          "precision": 0.9783,
+          "recall": 0.9885,
+          "f1": 0.9834,
+          "support": 958
+        },
+        {
+          "digit": 7,
+          "precision": 0.9804,
+          "recall": 0.9757,
+          "f1": 0.9781,
+          "support": 1028
+        },
+        {
+          "digit": 8,
+          "precision": 0.9734,
+          "recall": 0.9784,
+          "f1": 0.9759,
+          "support": 974
+        },
+        {
+          "digit": 9,
+          "precision": 0.9771,
+          "recall": 0.9732,
+          "f1": 0.9752,
+          "support": 1009
+        }
+      ]
+    },
+    "baseline_cnn": {
+      "id": "baseline_cnn",
+      "display_name": "Baseline CNN",
+      "description": "Original 2-layer convolutional network (32\u219264 filters, Dense 64, Dropout 0.3).",
+      "file": "digit_model.keras",
+      "supports_gradcam": true,
+      "gradcam_layer": "conv2d_1",
+      "params": 121930,
+      "size_mb": 1.43,
+      "train_seconds": null,
+      "latency_ms": 4.49,
+      "architecture": [
+        {
+          "name": "conv2d",
+          "type": "Conv2D",
+          "output_shape": "(None, 26, 26, 32)",
+          "params": 320
+        },
+        {
+          "name": "max_pooling2d",
+          "type": "MaxPooling2D",
+          "output_shape": "(None, 13, 13, 32)",
+          "params": 0
+        },
+        {
+          "name": "conv2d_1",
+          "type": "Conv2D",
+          "output_shape": "(None, 11, 11, 64)",
+          "params": 18496
+        },
+        {
+          "name": "max_pooling2d_1",
+          "type": "MaxPooling2D",
+          "output_shape": "(None, 5, 5, 64)",
+          "params": 0
+        },
+        {
+          "name": "flatten",
+          "type": "Flatten",
+          "output_shape": "(None, 1600)",
+          "params": 0
+        },
+        {
+          "name": "dense",
+          "type": "Dense",
+          "output_shape": "(None, 64)",
+          "params": 102464
+        },
+        {
+          "name": "dropout",
+          "type": "Dropout",
+          "output_shape": "(None, 64)",
+          "params": 0
+        },
+        {
+          "name": "dense_1",
+          "type": "Dense",
+          "output_shape": "(None, 10)",
+          "params": 650
+        }
+      ],
+      "accuracy": 99.13,
+      "error_rate": 0.87,
+      "errors_count": 87,
+      "test_samples": 10000,
+      "loss": 0.0262,
+      "macro_precision": 0.9912,
+      "macro_recall": 0.9912,
+      "macro_f1": 0.9912,
+      "confusion_matrix": [
+        [
+          977,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1133,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1019,
+          1,
+          3,
+          0,
+          0,
+          7,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1003,
+          0,
+          3,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          979,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          0,
+          885,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          3,
+          2,
+          945,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          3,
+          0,
+          1,
+          0,
+          1019,
+          0,
+          3
+        ],
+        [
+          2,
+          1,
+          2,
+          2,
+          1,
+          2,
+          1,
+          2,
+          957,
+          4
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          7,
+          3,
+          0,
+          2,
+          0,
+          996
+        ]
+      ],
+      "per_class": [
+        {
+          "digit": 0,
+          "precision": 0.9929,
+          "recall": 0.9969,
+          "f1": 0.9949,
+          "support": 980
+        },
+        {
+          "digit": 1,
+          "precision": 0.9947,
+          "recall": 0.9982,
+          "f1": 0.9965,
+          "support": 1135
+        },
+        {
+          "digit": 2,
+          "precision": 0.9961,
+          "recall": 0.9874,
+          "f1": 0.9917,
+          "support": 1032
+        },
+        {
+          "digit": 3,
+          "precision": 0.9892,
+          "recall": 0.9931,
+          "f1": 0.9911,
+          "support": 1010
+        },
+        {
+          "digit": 4,
+          "precision": 0.9859,
+          "recall": 0.9969,
+          "f1": 0.9914,
+          "support": 982
+        },
+        {
+          "digit": 5,
+          "precision": 0.9877,
+          "recall": 0.9922,
+          "f1": 0.9899,
+          "support": 892
+        },
+        {
+          "digit": 6,
+          "precision": 0.9958,
+          "recall": 0.9864,
+          "f1": 0.9911,
+          "support": 958
+        },
+        {
+          "digit": 7,
+          "precision": 0.9884,
+          "recall": 0.9912,
+          "f1": 0.9898,
+          "support": 1028
+        },
+        {
+          "digit": 8,
+          "precision": 0.9927,
+          "recall": 0.9825,
+          "f1": 0.9876,
+          "support": 974
+        },
+        {
+          "digit": 9,
+          "precision": 0.9891,
+          "recall": 0.9871,
+          "f1": 0.9881,
+          "support": 1009
+        }
+      ]
+    },
+    "advanced_cnn": {
+      "id": "advanced_cnn",
+      "display_name": "Advanced CNN",
+      "description": "Deep 3-block CNN with BatchNorm, SpatialDropout, Global Average Pooling, LR scheduling & geometric augmentation.",
+      "file": "advanced_cnn.keras",
+      "supports_gradcam": true,
+      "gradcam_layer": "gradcam_conv",
+      "params": 131818,
+      "size_mb": 1.61,
+      "train_seconds": 351.1,
+      "latency_ms": 11.99,
+      "architecture": [
+        {
+          "name": "image_input",
+          "type": "InputLayer",
+          "output_shape": "(None, 28, 28, 1)",
+          "params": 0
+        },
+        {
+          "name": "b1_conv1",
+          "type": "Conv2D",
+          "output_shape": "(None, 28, 28, 32)",
+          "params": 288
+        },
+        {
+          "name": "b1_bn1",
+          "type": "BatchNormalization",
+          "output_shape": "(None, 28, 28, 32)",
+          "params": 128
+        },
+        {
+          "name": "b1_relu1",
+          "type": "Activation",
+          "output_shape": "(None, 28, 28, 32)",
+          "params": 0
+        },
+        {
+          "name": "b1_conv2",
+          "type": "Conv2D",
+          "output_shape": "(None, 28, 28, 32)",
+          "params": 9216
+        },
+        {
+          "name": "b1_bn2",
+          "type": "BatchNormalization",
+          "output_shape": "(None, 28, 28, 32)",
+          "params": 128
+        },
+        {
+          "name": "b1_relu2",
+          "type": "Activation",
+          "output_shape": "(None, 28, 28, 32)",
+          "params": 0
+        },
+        {
+          "name": "b1_pool",
+          "type": "MaxPooling2D",
+          "output_shape": "(None, 14, 14, 32)",
+          "params": 0
+        },
+        {
+          "name": "b1_drop",
+          "type": "SpatialDropout2D",
+          "output_shape": "(None, 14, 14, 32)",
+          "params": 0
+        },
+        {
+          "name": "b2_conv1",
+          "type": "Conv2D",
+          "output_shape": "(None, 14, 14, 64)",
+          "params": 18432
+        },
+        {
+          "name": "b2_bn1",
+          "type": "BatchNormalization",
+          "output_shape": "(None, 14, 14, 64)",
+          "params": 256
+        },
+        {
+          "name": "b2_relu1",
+          "type": "Activation",
+          "output_shape": "(None, 14, 14, 64)",
+          "params": 0
+        },
+        {
+          "name": "b2_conv2",
+          "type": "Conv2D",
+          "output_shape": "(None, 14, 14, 64)",
+          "params": 36864
+        },
+        {
+          "name": "b2_bn2",
+          "type": "BatchNormalization",
+          "output_shape": "(None, 14, 14, 64)",
+          "params": 256
+        },
+        {
+          "name": "b2_relu2",
+          "type": "Activation",
+          "output_shape": "(None, 14, 14, 64)",
+          "params": 0
+        },
+        {
+          "name": "b2_pool",
+          "type": "MaxPooling2D",
+          "output_shape": "(None, 7, 7, 64)",
+          "params": 0
+        },
+        {
+          "name": "b2_drop",
+          "type": "SpatialDropout2D",
+          "output_shape": "(None, 7, 7, 64)",
+          "params": 0
+        },
+        {
+          "name": "gradcam_conv",
+          "type": "Conv2D",
+          "output_shape": "(None, 7, 7, 96)",
+          "params": 55296
+        },
+        {
+          "name": "b3_bn",
+          "type": "BatchNormalization",
+          "output_shape": "(None, 7, 7, 96)",
+          "params": 384
+        },
+        {
+          "name": "gradcam_relu",
+          "type": "Activation",
+          "output_shape": "(None, 7, 7, 96)",
+          "params": 0
+        },
+        {
+          "name": "gap",
+          "type": "GlobalAveragePooling2D",
+          "output_shape": "(None, 96)",
+          "params": 0
+        },
+        {
+          "name": "head_dense",
+          "type": "Dense",
+          "output_shape": "(None, 96)",
+          "params": 9216
+        },
+        {
+          "name": "head_bn",
+          "type": "BatchNormalization",
+          "output_shape": "(None, 96)",
+          "params": 384
+        },
+        {
+          "name": "head_relu",
+          "type": "Activation",
+          "output_shape": "(None, 96)",
+          "params": 0
+        },
+        {
+          "name": "head_drop",
+          "type": "Dropout",
+          "output_shape": "(None, 96)",
+          "params": 0
+        },
+        {
+          "name": "predictions",
+          "type": "Dense",
+          "output_shape": "(None, 10)",
+          "params": 970
+        }
+      ],
+      "accuracy": 99.31,
+      "error_rate": 0.69,
+      "errors_count": 69,
+      "test_samples": 10000,
+      "loss": 0.0194,
+      "macro_precision": 0.993,
+      "macro_recall": 0.9931,
+      "macro_f1": 0.993,
+      "confusion_matrix": [
+        [
+          978,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1128,
+          1,
+          2,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1030,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1007,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          974,
+          0,
+          0,
+          0,
+          1,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          887,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          0,
+          0,
+          9,
+          942,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          8,
+          1,
+          3,
+          0,
+          0,
+          1015,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          972,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          4,
+          5,
+          0,
+          1,
+          0,
+          998
+        ]
+      ],
+      "per_class": [
+        {
+          "digit": 0,
+          "precision": 0.9949,
+          "recall": 0.998,
+          "f1": 0.9964,
+          "support": 980
+        },
+        {
+          "digit": 1,
+          "precision": 0.9965,
+          "recall": 0.9938,
+          "f1": 0.9951,
+          "support": 1135
+        },
+        {
+          "digit": 2,
+          "precision": 0.9913,
+          "recall": 0.9981,
+          "f1": 0.9947,
+          "support": 1032
+        },
+        {
+          "digit": 3,
+          "precision": 0.9911,
+          "recall": 0.997,
+          "f1": 0.9941,
+          "support": 1010
+        },
+        {
+          "digit": 4,
+          "precision": 0.9929,
+          "recall": 0.9919,
+          "f1": 0.9924,
+          "support": 982
+        },
+        {
+          "digit": 5,
+          "precision": 0.9812,
+          "recall": 0.9944,
+          "f1": 0.9878,
+          "support": 892
+        },
+        {
+          "digit": 6,
+          "precision": 0.9979,
+          "recall": 0.9833,
+          "f1": 0.9905,
+          "support": 958
+        },
+        {
+          "digit": 7,
+          "precision": 0.9951,
+          "recall": 0.9874,
+          "f1": 0.9912,
+          "support": 1028
+        },
+        {
+          "digit": 8,
+          "precision": 0.9959,
+          "recall": 0.9979,
+          "f1": 0.9969,
+          "support": 974
+        },
+        {
+          "digit": 9,
+          "precision": 0.993,
+          "recall": 0.9891,
+          "f1": 0.9911,
+          "support": 1009
+        }
+      ]
+    },
+    "ensemble": {
+      "id": "ensemble",
+      "display_name": "Soft-Voting Ensemble",
+      "description": "Weighted probability ensemble combining Advanced CNN (55%), Baseline CNN (30%), and Deep MLP (15%).",
+      "file": null,
+      "weights": {
+        "advanced_cnn": 0.55,
+        "baseline_cnn": 0.3,
+        "deep_mlp": 0.15
+      },
+      "supports_gradcam": true,
+      "gradcam_layer": "gradcam_conv",
+      "params": 490046,
+      "size_mb": 5.79,
+      "train_seconds": null,
+      "latency_ms": 19.8,
+      "architecture": [],
+      "accuracy": 99.43,
+      "error_rate": 0.57,
+      "errors_count": 57,
+      "test_samples": 10000,
+      "loss": 0.0182,
+      "macro_precision": 0.9942,
+      "macro_recall": 0.9942,
+      "macro_f1": 0.9942,
+      "confusion_matrix": [
+        [
+          978,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1130,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1030,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1007,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          979,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          887,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          1,
+          7,
+          942,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          1,
+          2,
+          0,
+          0,
+          1019,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          968,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0,
+          1003
+        ]
+      ],
+      "per_class": [
+        {
+          "digit": 0,
+          "precision": 0.9939,
+          "recall": 0.998,
+          "f1": 0.9959,
+          "support": 980
+        },
+        {
+          "digit": 1,
+          "precision": 0.9965,
+          "recall": 0.9956,
+          "f1": 0.996,
+          "support": 1135
+        },
+        {
+          "digit": 2,
+          "precision": 0.9932,
+          "recall": 0.9981,
+          "f1": 0.9957,
+          "support": 1032
+        },
+        {
+          "digit": 3,
+          "precision": 0.9921,
+          "recall": 0.997,
+          "f1": 0.9946,
+          "support": 1010
+        },
+        {
+          "digit": 4,
+          "precision": 0.9939,
+          "recall": 0.9969,
+          "f1": 0.9954,
+          "support": 982
+        },
+        {
+          "digit": 5,
+          "precision": 0.9856,
+          "recall": 0.9944,
+          "f1": 0.99,
+          "support": 892
+        },
+        {
+          "digit": 6,
+          "precision": 0.9979,
+          "recall": 0.9833,
+          "f1": 0.9905,
+          "support": 958
+        },
+        {
+          "digit": 7,
+          "precision": 0.9961,
+          "recall": 0.9912,
+          "f1": 0.9937,
+          "support": 1028
+        },
+        {
+          "digit": 8,
+          "precision": 0.9969,
+          "recall": 0.9938,
+          "f1": 0.9954,
+          "support": 974
+        },
+        {
+          "digit": 9,
+          "precision": 0.996,
+          "recall": 0.9941,
+          "f1": 0.995,
+          "support": 1009
+        }
+      ]
+    }
+  },
+  "histories": {
+    "deep_mlp": {
+      "accuracy": [
+        0.89587,
+        0.94869,
+        0.96069,
+        0.9677,
+        0.97119,
+        0.97391,
+        0.97676,
+        0.9795
+      ],
+      "loss": [
+        0.35501,
+        0.16932,
+        0.12797,
+        0.10578,
+        0.09154,
+        0.0806,
+        0.07064,
+        0.06333
+      ],
+      "val_accuracy": [
+        0.96833,
+        0.97583,
+        0.98033,
+        0.98067,
+        0.98083,
+        0.98233,
+        0.9835,
+        0.984
+      ],
+      "val_loss": [
+        0.11331,
+        0.08111,
+        0.07089,
+        0.07058,
+        0.06216,
+        0.06396,
+        0.05978,
+        0.05807
+      ],
+      "learning_rate": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ]
+    },
+    "advanced_cnn": {
+      "accuracy": [
+        0.85778,
+        0.96911,
+        0.97696,
+        0.97996,
+        0.98256,
+        0.98341,
+        0.98552,
+        0.98796,
+        0.98952
+      ],
+      "loss": [
+        0.46522,
+        0.10608,
+        0.07709,
+        0.06781,
+        0.05829,
+        0.05492,
+        0.04783,
+        0.0384,
+        0.03405
+      ],
+      "val_accuracy": [
+        0.81367,
+        0.98483,
+        0.98667,
+        0.98667,
+        0.99267,
+        0.9915,
+        0.99167,
+        0.99133,
+        0.99117
+      ],
+      "val_loss": [
+        0.52675,
+        0.05041,
+        0.04376,
+        0.04612,
+        0.02453,
+        0.02983,
+        0.02978,
+        0.02964,
+        0.03314
+      ],
+      "learning_rate": [
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0006,
+        0.0006
+      ]
+    }
+  },
+  "samples": [
+    {
+      "digit": 0,
+      "filename": "sample_0.png",
+      "url": "/static/samples/sample_0.png",
+      "test_index": 3
+    },
+    {
+      "digit": 1,
+      "filename": "sample_1.png",
+      "url": "/static/samples/sample_1.png",
+      "test_index": 2
+    },
+    {
+      "digit": 2,
+      "filename": "sample_2.png",
+      "url": "/static/samples/sample_2.png",
+      "test_index": 1
+    },
+    {
+      "digit": 3,
+      "filename": "sample_3.png",
+      "url": "/static/samples/sample_3.png",
+      "test_index": 18
+    },
+    {
+      "digit": 4,
+      "filename": "sample_4.png",
+      "url": "/static/samples/sample_4.png",
+      "test_index": 4
+    },
+    {
+      "digit": 5,
+      "filename": "sample_5.png",
+      "url": "/static/samples/sample_5.png",
+      "test_index": 8
+    },
+    {
+      "digit": 6,
+      "filename": "sample_6.png",
+      "url": "/static/samples/sample_6.png",
+      "test_index": 11
+    },
+    {
+      "digit": 7,
+      "filename": "sample_7.png",
+      "url": "/static/samples/sample_7.png",
+      "test_index": 0
+    },
+    {
+      "digit": 8,
+      "filename": "sample_8.png",
+      "url": "/static/samples/sample_8.png",
+      "test_index": 61
+    },
+    {
+      "digit": 9,
+      "filename": "sample_9.png",
+      "url": "/static/samples/sample_9.png",
+      "test_index": 7
+    }
+  ]
+}

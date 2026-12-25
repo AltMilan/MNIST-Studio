@@ -1,0 +1,18 @@
+# Core Deep Learning & Computer Vision
+tensorflow>=2.16.0
+numpy>=1.26.0
+pillow>=10.0.0
+scipy>=1.12.0
+
+# Web Server & REST API
+starlette>=0.38.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
+
+# Dataset Preparation, Evaluation & Visualization
+pandas>=2.2.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+
+# Report Screenshot Automation (scripts/capture_screenshots.py)
+websockets>=12.0
