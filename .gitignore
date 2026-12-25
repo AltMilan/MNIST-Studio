@@ -15,5 +15,3 @@ data/feedback.jsonl
 Thumbs.db
 .vscode/
 .idea/
-
-dataset/mnist_train.csv
